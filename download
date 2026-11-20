@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.git/
+.ipynb_checkpoints/
+artifacts/
+logs/
+data/
+*.log
+*.zip
