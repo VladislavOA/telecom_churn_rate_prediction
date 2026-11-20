@@ -1,0 +1,36 @@
+{
+  "model_type": "lightgbm",
+  "val_roc_auc": 0.9798141302974669,
+  "test_roc_auc": 0.9790937635183062,
+  "test_pr_auc": 0.8804195959962862,
+  "default_threshold": 0.5,
+  "test_f1": 0.7993993242397698,
+  "test_precision": 0.8229837670703427,
+  "test_recall": 0.7771289537712895,
+  "confusion_matrix_default": {
+    "tn": 34905,
+    "fp": 687,
+    "fn": 916,
+    "tp": 3194
+  },
+  "test_cost_default": 4923500.0,
+  "optimal_threshold": 0.1,
+  "test_f1_optimal": 0.7120944501254997,
+  "test_precision_optimal": 0.5761997893786671,
+  "test_recall_optimal": 0.9318734793187348,
+  "confusion_matrix_optimal": {
+    "tn": 32775,
+    "fp": 2817,
+    "fn": 280,
+    "tp": 3830
+  },
+  "test_cost_optimal": 2808500.0,
+  "cost_fp": 500.0,
+  "cost_fn": 5000.0,
+  "train_time_sec": 0.6731,
+  "n_features": 31,
+  "n_train": 119104,
+  "n_val": 39702,
+  "n_test": 39702,
+  "seed": 42
+}
