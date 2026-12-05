@@ -15,6 +15,8 @@ import pandas as pd
 from evaluate import evaluate, save_artifacts
 from load_data import load_data
 from preprocess import preprocess
+from quality import check_quality_gates
+from tracking import log_pipeline_run
 from train_model import train_model
 
 
@@ -95,6 +97,12 @@ def run_pipeline(config_path: str) -> Tuple[Any, Dict[str, Any]]:
     # Шаг 1: Загрузка данных
     logger.info("Шаг 1/5: Загрузка данных")
     df_model = load_data(config)
+    logger.info("Проверка качества входных данных")
+    check_quality_gates(
+        df_model,
+        id_col=config["preprocessing"].get("id_col", "subscriber_key"),
+        target_col=config["preprocessing"].get("target_col", "churned"),
+    )
 
     # Шаг 2: Предобработка
     logger.info("Шаг 2/5: Предобработка и разделение данных")
@@ -136,6 +144,7 @@ def run_pipeline(config_path: str) -> Tuple[Any, Dict[str, Any]]:
     logger.info("Шаг 5/5: Сохранение и проверка артефактов")
     artifact_paths = save_artifacts(model, scaler, feature_cols, metrics, config)
     verify_saved_artifacts(artifact_paths, df_model)
+    log_pipeline_run(config, metrics, artifact_paths)
 
     logger.info("=" * 60)
     logger.info("КОНВЕЙЕР УСПЕШНО ЗАВЕРШЁН")

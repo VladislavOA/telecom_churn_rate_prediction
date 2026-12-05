@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+.dvc
+.dvcignore
+.dvc-cache
+.dvc-storage
+data
+artifacts
+logs
+mlflow
+mlruns
+*.py[cod]

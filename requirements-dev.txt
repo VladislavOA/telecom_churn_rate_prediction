@@ -1,0 +1,4 @@
+dvc>=3.50.0
+dvc-gdrive>=3.0.0
+pytest>=8.0.0
+python-pptx>=1.0.0

@@ -106,5 +106,10 @@
     "level": "INFO",
     "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     "log_file": "logs/pipeline.log"
+  },
+  "tracking": {
+    "enabled": true,
+    "tracking_uri": "sqlite:///mlflow.db",
+    "experiment_name": "telecom-churn"
   }
 }

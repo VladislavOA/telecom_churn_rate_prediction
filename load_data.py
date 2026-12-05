@@ -9,6 +9,8 @@ from typing import Dict, Any
 import numpy as np
 import pandas as pd
 
+from retry import retry
+
 logger = logging.getLogger(__name__)
 
 
@@ -24,6 +26,7 @@ def _atomic_save_table(df: pd.DataFrame, path: str) -> None:
     os.replace(tmp_path, target)
 
 
+@retry(max_attempts=3, delay_seconds=1.0, exceptions=(OSError,))
 def _read_table(path: str) -> pd.DataFrame:
     """Чтение DataFrame из parquet или csv."""
     if Path(path).suffix.lower() == ".csv":
@@ -49,6 +52,7 @@ def _parse_mixed_dates(series: pd.Series) -> pd.Series:
     return pd.to_datetime(normalized, format="mixed", errors="coerce")
 
 
+@retry(max_attempts=3, delay_seconds=1.0, exceptions=(OSError,))
 def _read_csv_parts(pattern: str, name: str) -> pd.DataFrame:
     """Читает партиционированные CSV-файлы с пропуском повреждённых."""
     files = sorted(glob.glob(pattern))
@@ -79,6 +83,7 @@ def _read_csv_parts(pattern: str, name: str) -> pd.DataFrame:
     return df
 
 
+@retry(max_attempts=3, delay_seconds=1.0, exceptions=(OSError,))
 def _read_jsonl_parts(pattern: str, name: str) -> pd.DataFrame:
     """Читает партиционированные JSONL-файлы с пропуском повреждённых."""
     files = sorted(glob.glob(pattern))

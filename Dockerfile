@@ -14,8 +14,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY config.json main.py load_data.py preprocess.py train_model.py evaluate.py ./
+COPY config.json main.py load_data.py preprocess.py train_model.py evaluate.py quality.py retry.py tracking.py ./
 
-RUN mkdir -p data/raw data/processed data/reference artifacts/model logs
+RUN mkdir -p data/raw data/processed data/reference artifacts/model logs mlflow
 
 CMD ["python", "main.py", "--config", "config.json"]
